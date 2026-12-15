@@ -209,8 +209,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <header id="home" class="relative overflow-hidden py-gutter-xl md:py-section">
         <!-- Background video (autoplays muted and looped; the poster image shows immediately and stays if autoplay is blocked) -->
         <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div id="heroPoster" class="absolute inset-0 bg-cover bg-center" style="background-image:url('cupit-cups.jpg')"></div>
-          <video id="heroVideo" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 ease-out" autoplay muted loop playsinline preload="auto" poster="cupit-cups.jpg" disablepictureinpicture disableremoteplayback><source src="hero-540-d18ef240.mp4" type="video/mp4"></video>
+          <div id="heroPoster" class="absolute inset-0 bg-cover bg-center" style="background-image:url('cupit-iced.jpg')"></div>
+          <video id="heroVideo" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 ease-out" autoplay muted loop playsinline preload="auto" poster="cupit-iced.jpg" disablepictureinpicture disableremoteplayback><source src="hero-540-d18ef240.mp4" type="video/mp4"></video>
           <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/85"></div>
         </div>
 
@@ -547,19 +547,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 const DEFAULT_IMG = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"><rect width="4" height="3" fill="#0f5f57"/></svg>');
 const SEED_MENU = [
-  {id:101,name:'Iced Spanish Latte',price:95,cat:'Iced Coffee',desc:'Double shot espresso poured over sweet condensed milk and crystal ice.',img:'cupit-cups.jpg'},
-  {id:102,name:'Cloud Iced Matcha',price:110,cat:'Signature',desc:'Ceremonial grade matcha topped with velvety oat milk cold foam.',img:'cupit-matcha.jpg'},
-  {id:103,name:'Velvet Flat White',price:75,cat:'Hot Coffee',desc:'Balanced double espresso with silky microfoam latte art.',img:'cupit-cups.jpg'},
-  {id:104,name:'Pistachio Croissant',price:85,cat:'Bakery & Sweets',desc:'Flaky golden butter croissant filled with roasted pistachio cream.',img:'cupit-table.jpg'},
-  {id:105,name:'Cup It Signature',price:105,cat:'Signature',desc:'Our house specialty blend with salted caramel notes over cold brew.',img:'cupit-cups.jpg'},
-  {id:106,name:'Warm Spanish Latte',price:85,cat:'Hot Coffee',desc:'Rich roasted espresso balanced with steamed sweet milk.',img:'cupit-table.jpg'}
+  {id:101,name:'Iced Spanish Latte',price:95,cat:'Iced Coffee',desc:'Double shot espresso poured over sweet condensed milk and crystal ice.',img:'cupit-iced.jpg'},
+  {id:102,name:'Cloud Iced Matcha',price:110,cat:'Signature',desc:'Ceremonial grade matcha topped with velvety oat milk cold foam.',img:'cupit-matcha-bowl.jpg'},
+  {id:103,name:'Velvet Flat White',price:75,cat:'Hot Coffee',desc:'Balanced double espresso with silky microfoam latte art.',img:'cupit-hot.jpg'},
+  {id:104,name:'Pistachio Croissant',price:85,cat:'Bakery & Sweets',desc:'Flaky golden butter croissant filled with roasted pistachio cream.',img:'cupit-kunafa.jpg'},
+  {id:105,name:'Cup It Signature',price:105,cat:'Signature',desc:'Our house specialty blend with salted caramel notes over cold brew.',img:'cupit-cups-lineup.jpg'},
+  {id:106,name:'Warm Spanish Latte',price:85,cat:'Hot Coffee',desc:'Rich roasted espresso balanced with steamed sweet milk.',img:'cupit-branded.jpg'}
 ];
 const SEED_GALLERY = [
-  {img:'cupit-window.jpg',title:'The window at CUP IT'},
-  {img:'cupit-door.jpg',title:'The door and the teal counter'},
-  {img:'cupit-cups.jpg',title:'Kinder, lotus, cappuccino, iced latte'},
-  {img:'cupit-table.jpg',title:'Coffee and desserts'},
-  {img:'cupit-matcha.jpg',title:'Matcha'}
+  {img:'cupit-door-woman.jpg',title:'The door and the teal counter'},
+  {img:'cupit-kunafa.jpg',title:'Kunafa tray'},
+  {img:'cupit-matcha-bowl.jpg',title:'Matcha bowl'},
+  {img:'cupit-iced.jpg',title:'Iced drinks'},
+  {img:'cupit-barista.jpg',title:'The bar'}
 ];
 const STORE_KEY='cupit_static_store_v1';
 const DEFAULT_SETTINGS={vodafone:'',insta:'',phone:'',address:'Tanta_Mohab St., next to The Park., Tanta, Egypt'};
@@ -740,7 +740,7 @@ async function clearAll(){
 }
 function heroMedia(){
   const v=document.getElementById('heroVideo'), poster=document.getElementById('heroPoster');
-  if(poster && !poster.style.backgroundImage) poster.style.backgroundImage="url('cupit-cups.jpg')";
+  if(poster && !poster.style.backgroundImage) poster.style.backgroundImage="url('cupit-iced.jpg')";
   if(!v) return;
   v.addEventListener('playing',()=>{v.style.opacity='1';});
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
