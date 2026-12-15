@@ -320,13 +320,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Offers -->
       <section id="offers" class="py-section px-gutter-md md:px-gutter-xl max-w-7xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-5 flex flex-col gap-gutter-md order-2 lg:order-1" dir="rtl">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md order-2 lg:order-1 rounded-xl bg-light-surface-container p-gutter-lg" dir="rtl">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">العروض</h2>
             <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">في كاب إت دايمًا فيه عروض.</p>
             <p class="font-title text-title-lg text-light-primary" data-design-text-token="title-lg">خصم 20% لكل الطلبة.</p>
           </div>
           <div class="lg:col-span-7 order-1 lg:order-2">
-            <img src="cupit-offers.jpg" alt="CUP IT offers" class="w-full rounded-xl object-cover max-h-[520px] shadow-sm">
+            <img src="cupit-offers.jpg" alt="CUP IT student offer" class="w-full rounded-xl object-cover max-h-[440px] shadow-sm">
           </div>
         </div>
       </section>
@@ -334,12 +334,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Team -->
       <section id="team" class="bg-light-surface-container py-section px-gutter-md md:px-gutter-xl">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-7">
-            <img src="cupit-team.jpg" alt="CUP IT barista pouring latte art" class="w-full rounded-xl object-cover max-h-[520px] shadow-sm">
+          <div class="lg:col-span-6">
+            <img src="cupit-team.jpg" alt="CUP IT barista pouring latte art" class="w-full rounded-xl object-cover max-h-[420px] shadow-sm">
           </div>
-          <div class="lg:col-span-5 flex flex-col gap-gutter-md" dir="rtl">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md" dir="rtl">
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">الفريق</h2>
-            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">فريقنا بيشتغل بحب.</p>
+            <p class="font-title text-title-lg text-light-primary text-pretty" data-design-text-token="title-lg">فريقنا بيشتغل بحب.</p>
             <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">كل كوب في كاب إت بيتعمل بإيد الفريق، من أول الطلب لحد ما يوصلك.</p>
           </div>
         </div>
@@ -347,7 +347,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Location & The Place -->
       <section id="location" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-xl">
-        <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('cupit-ambience.jpg')" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('cupit-night.jpg')" aria-hidden="true"></div>
         <div class="absolute inset-0 bg-black/75" aria-hidden="true"></div>
         <div class="relative max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
@@ -636,14 +636,14 @@ const DEFAULT_IMG = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg
 // prices in person. The grid reflows on its own and new cats appear as filters.
 // ==========================================================================
 const SEED_MENU = [
-  {id:101,name:'Cappuccino',cat:'Drinks',img:'cupit-drinks.jpg'},
-  {id:102,name:'Iced Latte',cat:'Drinks',img:'cupit-drinks.jpg'},
+  {id:101,name:'Cappuccino',cat:'Drinks',img:'cupit-tray.jpg'},
+  {id:102,name:'Iced Latte',cat:'Drinks',img:'cupit-tray.jpg'},
   {id:103,name:'Ice Spanish Latte',cat:'Drinks',img:'cupit-morning.jpg'},
   {id:104,name:'Matcha Frapp\u00e9',cat:'Drinks',img:'cupit-matcha-menu.jpg'},
   {id:105,name:'Matcha Spanish Latte',cat:'Drinks',img:'cupit-matcha-menu.jpg'},
   {id:106,name:'Strawberry Matcha',cat:'Drinks',img:'cupit-matcha-menu.jpg'},
-  {id:107,name:'Kinder Hot Chocolate',cat:'Drinks',img:'cupit-drinks.jpg'},
-  {id:108,name:'Lotus Hot Chocolate',cat:'Drinks',img:'cupit-drinks.jpg'},
+  {id:107,name:'Kinder Hot Chocolate',cat:'Drinks',img:'cupit-tray.jpg'},
+  {id:108,name:'Lotus Hot Chocolate',cat:'Drinks',img:'cupit-tray.jpg'},
   {id:109,name:'Smoked Turkey',cat:'Food',img:'cupit-morning.jpg'},
   {id:110,name:'Turkey Lobe',cat:'Food',img:'cupit-morning.jpg'}
 ];
