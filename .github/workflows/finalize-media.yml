@@ -1,0 +1,22 @@
+name: finalize-media
+on:
+  push:
+    paths:
+      - 'docs/media/finalize.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace page and drop unused images
+        run: |
+          set -e
+          if [ -f docs/index2.html ]; then mv -f docs/index2.html docs/index.html; fi
+          git rm -q -f docs/cupit-window.jpg docs/cupit-cups.jpg docs/cupit-table.jpg docs/cupit-door.jpg docs/cupit-matcha.jpg 2>/dev/null || true
+          rm -rf docs/media
+          git add -A
+          git commit -m "Final media set: real photos, drop promo graphics" || echo "nothing to commit"
+          git push
