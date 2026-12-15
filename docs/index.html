@@ -637,12 +637,12 @@ const DEFAULT_IMG = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg
 // ==========================================================================
 const SEED_MENU = [
   {id:101,name:'Cappuccino',cat:'Drinks',img:'cupit-hot.jpg'},
-  {id:102,name:'Iced Latte',cat:'Drinks',img:'cupit-cups-lineup.jpg'},
-  {id:103,name:'Ice Spanish Latte',cat:'Drinks',img:'cupit-iced.jpg'},
-  {id:104,name:'Matcha Frapp\u00e9',cat:'Drinks',img:'cupit-matcha-bowl.jpg'},
+  {id:102,name:'Iced Latte',cat:'Drinks',img:'cupit-iced.jpg'},
+  {id:103,name:'Ice Spanish Latte',cat:'Drinks'},
+  {id:104,name:'Matcha Frapp\u00e9',cat:'Drinks',img:'cupit-matcha-bowl2.jpg'},
   {id:105,name:'Matcha Spanish Latte',cat:'Drinks'},
   {id:106,name:'Strawberry Matcha',cat:'Drinks'},
-  {id:107,name:'Kinder Hot Chocolate',cat:'Drinks',img:'cupit-branded.jpg'},
+  {id:107,name:'Kinder Hot Chocolate',cat:'Drinks'},
   {id:108,name:'Lotus Hot Chocolate',cat:'Drinks'},
   {id:109,name:'Smoked Turkey',cat:'Food'},
   {id:110,name:'Turkey Lobe',cat:'Food'}
@@ -650,11 +650,11 @@ const SEED_MENU = [
 const SEED_GALLERY = [
   {img:'cupit-door-woman.jpg',title:'The door and the teal counter'},
   {img:'cupit-kunafa.jpg',title:'Kunafa tray'},
-  {img:'cupit-matcha-bowl.jpg',title:'Matcha bowl'},
+  {img:'cupit-matcha-bowl2.jpg',title:'Matcha bowl'},
   {img:'cupit-iced.jpg',title:'Iced drinks'},
   {img:'cupit-barista.jpg',title:'The bar'}
 ];
-const STORE_KEY='cupit_static_store_v2';
+const STORE_KEY='cupit_static_store_v3';
 const DEFAULT_SETTINGS={vodafone:'',insta:'',phone:'',address:'Tanta_Mohab St., next to The Park., Tanta, Egypt'};
 function readStore(){
   try{
@@ -718,12 +718,13 @@ function renderMenu(){
     cats.map(c=>`<button type="button" onclick="filterMenu(${escapeAttr(JSON.stringify(c))})" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-lg ${currentCat===c?'bg-light-primary text-light-on-primary':'bg-light-surface-container text-light-on-secondary-container'}">${escapeHtml(c)}</button>`).join('');
   const list=MENU.filter(i=>currentCat==='all'||i.cat===currentCat);
   document.getElementById('emptyMenu').classList.toggle('hidden',MENU.length!==0);
-  grid.innerHTML=list.map(i=>`
+  const addBtn=i=>`<button type="button" onclick="addToCart(${Number(i.id)})" class="ml-auto inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary hover:bg-brand-teal"><span class="material-symbols-outlined">add</span><span class="font-label text-label-lg">Add</span></button>`;
+  const photoItems=list.filter(i=>i.img);
+  const textItems=list.filter(i=>!i.img);
+  const photoCards=photoItems.map(i=>`
     <article class="h-full rounded-xl bg-light-surface p-gutter-md border border-light-outline-variant/50 flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:shadow-lg">
       <div class="flex flex-col gap-gutter-md">
-        ${i.img
-          ? `<img src="${escapeAttr(i.img)}" alt="${escapeAttr(i.name)}" class="w-full aspect-[4/3] object-cover rounded-lg bg-light-surface-container" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div style="display:none" class="w-full aspect-[4/3] rounded-lg bg-light-surface-container items-center justify-center text-brand-teal"><span class="material-symbols-outlined text-display-md">local_cafe</span></div>`
-          : `<div class="w-full aspect-[4/3] rounded-lg bg-light-surface-container flex items-center justify-center text-brand-teal"><span class="material-symbols-outlined text-display-md">${i.cat==='Food'?'lunch_dining':'local_cafe'}</span></div>`}
+        <img src="${escapeAttr(i.img)}" alt="${escapeAttr(i.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-lg bg-light-surface-container" onerror="this.style.display='none'">
         <header class="flex flex-col gap-gutter-xs">
           <div class="flex items-center justify-between gap-gutter-sm"><h3 class="font-title text-title-lg text-light-on-surface">${escapeHtml(i.name)}</h3><span class="rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary">${escapeHtml(i.cat)}</span></div>
           ${i.desc?`<p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(i.desc)}</p>`:''}
@@ -731,9 +732,25 @@ function renderMenu(){
       </div>
       <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
         ${i.price?`<span class="font-mono text-title-md text-light-primary tabular-nums">${Number(i.price)} EGP</span>`:'<span></span>'}
-        <button type="button" onclick="addToCart(${Number(i.id)})" class="ml-auto inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary hover:bg-brand-teal"><span class="material-symbols-outlined">add</span><span class="font-label text-label-lg">Add</span></button>
+        ${addBtn(i)}
       </footer>
     </article>`).join('');
+  const textCards=textItems.map(i=>`
+    <article class="h-full rounded-xl p-gutter-md border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:shadow-lg" style="background:linear-gradient(160deg,#FFFFFF 0%,#F1FAFA 100%)">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="self-start rounded-full bg-brand-teal/10 px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-[0.14em] text-light-primary">${escapeHtml(i.cat)}</span>
+        <h3 class="font-headline text-headline-md text-light-on-surface leading-tight text-balance">${escapeHtml(i.name)}</h3>
+        ${i.desc?`<p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(i.desc)}</p>`:''}
+      </div>
+      <footer class="flex items-center pt-gutter-sm border-t border-light-outline-variant/50">
+        ${i.price?`<span class="font-mono text-title-md text-light-primary tabular-nums">${Number(i.price)} EGP</span>`:''}
+        ${addBtn(i)}
+      </footer>
+    </article>`).join('');
+  grid.className='flex flex-col gap-gutter-lg';
+  grid.innerHTML=
+    (photoItems.length?`<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">${photoCards}</div>`:'')+
+    (textItems.length?`<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">${textCards}</div>`:'');
   renderGallery();
 }
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
