@@ -153,7 +153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-brand-teal selection:text-light-on-primary">
 <div id="demoBanner" class="w-full bg-amber-100 text-amber-900 text-center font-label text-label-sm px-gutter-md py-gutter-xs border-b border-amber-300">
-  Demo build: the menu, filters and cart work. Orders and reservations stay in this browser. Nothing reaches the cafe unless you tap the WhatsApp link.
+  Demo build: the menu, categories and cart work. Orders and reservations stay in this browser. Nothing reaches the cafe unless you tap the WhatsApp link.
 </div>
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -266,19 +266,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Menu Section -->
       <section id="menu" class="py-section px-gutter-md md:px-gutter-xl max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
-          <div class="flex flex-col gap-gutter-xs">
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
-              Curated Menu
-            </h2>
-            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
-              Drinks and food from CUP IT in Tanta. Pick what you like, add it to your order, and send it to the cafe on WhatsApp.
-            </p>
-          </div>
-          <div id="cats" class="flex flex-wrap items-center gap-gutter-sm"></div>
+        <div class="flex flex-col gap-gutter-xs mb-gutter-lg">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Curated Menu
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Drinks and food from CUP IT in Tanta. Pick what you like, add it to your order, and send it to the cafe on WhatsApp.
+          </p>
         </div>
 
-        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+        <div id="catBarMobile" class="lg:hidden sticky z-30 -mx-gutter-md px-gutter-md py-gutter-sm bg-light-surface/95 backdrop-blur-md border-b border-light-surface-container mb-gutter-md">
+          <div id="catChips" class="flex items-center gap-gutter-xs overflow-x-auto pb-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)] gap-gutter-xl items-start">
+          <aside id="catSide" class="hidden lg:block sticky" style="top:88px">
+            <p class="font-label text-label-sm uppercase tracking-[0.14em] text-light-on-surface-variant mb-gutter-sm">Categories</p>
+            <div id="catList" class="flex flex-col gap-1"></div>
+          </aside>
+          <div id="menuSections" class="flex flex-col gap-gutter-xl"></div>
+        </div>
+
+        <div id="menuClosing" class="mt-gutter-xl pt-gutter-md border-t border-light-outline-variant/50"></div>
 
         <div id="emptyMenu" class="hidden rounded-xl bg-light-surface-container p-gutter-xl text-center flex flex-col items-center gap-gutter-md mt-gutter-lg">
           <span class="material-symbols-outlined text-display-md text-brand-teal" aria-hidden="true">local_cafe</span>
@@ -636,17 +645,136 @@ const DEFAULT_IMG = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg
 // prices in person. The grid reflows on its own and new cats appear as filters.
 // ==========================================================================
 const SEED_MENU = [
-  {id:101,name:'Cappuccino',cat:'Drinks',img:'cupit-hot.jpg'},
-  {id:102,name:'Iced Latte',cat:'Drinks',img:'cupit-iced.jpg'},
-  {id:103,name:'Ice Spanish Latte',cat:'Drinks'},
-  {id:104,name:'Matcha Frapp\u00e9',cat:'Drinks',img:'cupit-matcha-bowl2.jpg'},
-  {id:105,name:'Matcha Spanish Latte',cat:'Drinks'},
-  {id:106,name:'Strawberry Matcha',cat:'Drinks'},
-  {id:107,name:'Kinder Hot Chocolate',cat:'Drinks'},
-  {id:108,name:'Lotus Hot Chocolate',cat:'Drinks'},
-  {id:109,name:'Smoked Turkey',cat:'Food'},
-  {id:110,name:'Turkey Lobe',cat:'Food'}
+  {"id": 101, "name": "Roast Beef Sandwich", "cat": "Sandwiches", "price": 90},
+  {"id": 102, "name": "Smoked Turkey Sandwich", "cat": "Sandwiches", "price": 90},
+  {"id": 103, "name": "Turkey Lobes Sandwich", "cat": "Sandwiches", "price": 110},
+  {"id": 104, "name": "Hot Original", "cat": "Matcha", "price": 75},
+  {"id": 105, "name": "Latte", "cat": "Matcha", "price": 80},
+  {"id": 106, "name": "Frappe", "cat": "Matcha", "price": 85, "img": "cupit-matcha-bowl2.jpg"},
+  {"id": 107, "name": "Cloud Coconut", "cat": "Matcha", "price": 90},
+  {"id": 108, "name": "Cloud Vanilla", "cat": "Matcha", "price": 95},
+  {"id": 109, "name": "Coconut Milk", "cat": "Matcha", "price": 95},
+  {"id": 110, "name": "Caramel", "cat": "Matcha", "price": 95},
+  {"id": 111, "name": "Spanish Latte", "cat": "Matcha", "price": 100, "star": true},
+  {"id": 112, "name": "Cloud Oreo", "cat": "Matcha", "price": 100},
+  {"id": 113, "name": "Fruit Flavors", "cat": "Matcha", "price": 90, "note": "Mango - Strawberry - Blueberry - Mix Berries"},
+  {"id": 114, "name": "Lemon", "cat": "Fresh Juice", "price": 65},
+  {"id": 115, "name": "Orange", "cat": "Fresh Juice", "price": 70},
+  {"id": 116, "name": "Guava", "cat": "Fresh Juice", "price": 70},
+  {"id": 117, "name": "Strawberry", "cat": "Fresh Juice", "price": 70},
+  {"id": 118, "name": "Lemon Ment", "cat": "Fresh Juice", "price": 70},
+  {"id": 119, "name": "Banana", "cat": "Fresh Juice", "price": 80},
+  {"id": 120, "name": "Mango", "cat": "Fresh Juice", "price": 85},
+  {"id": 121, "name": "Date", "cat": "Fresh Juice", "price": 85},
+  {"id": 122, "name": "Mix Fresh", "cat": "Fresh Juice", "price": 100, "star": true},
+  {"id": 123, "name": "Strawberry Boba Cloud", "cat": "Fresh Juice", "price": 120, "star": true},
+  {"id": 124, "name": "Avocado Mango", "cat": "Fresh Juice", "price": 100},
+  {"id": 125, "name": "Avocado Honey", "cat": "Fresh Juice", "price": 110},
+  {"id": 126, "name": "Avocado Blueberry", "cat": "Fresh Juice", "price": 125},
+  {"id": 127, "name": "Avocado Nuts", "cat": "Fresh Juice", "price": 125},
+  {"id": 128, "name": "Nuts", "cat": "Extra", "price": 15},
+  {"id": 129, "name": "Sauce", "cat": "Extra", "price": 15},
+  {"id": 130, "name": "Skimmed Milk", "cat": "Extra", "price": 15},
+  {"id": 131, "name": "Special Can", "cat": "Extra", "price": 20},
+  {"id": 132, "name": "Wiped Cream", "cat": "Extra", "price": 20},
+  {"id": 133, "name": "Flavor", "cat": "Extra", "price": 20},
+  {"id": 134, "name": "Boba", "cat": "Extra", "price": 25},
+  {"id": 135, "name": "Coconut / Almond Milk", "cat": "Extra", "price": 30},
+  {"id": 136, "name": "Espresso Shot", "cat": "Extra", "price": 30},
+  {"id": 137, "name": "Americano", "cat": "Iced Coffee", "price": 70},
+  {"id": 138, "name": "Latte", "cat": "Iced Coffee", "price": 80, "img": "cupit-iced.jpg"},
+  {"id": 139, "name": "Cappuccino", "cat": "Iced Coffee", "price": 85},
+  {"id": 140, "name": "Chocolate", "cat": "Iced Coffee", "price": 85},
+  {"id": 141, "name": "Caramel Toffee", "cat": "Iced Coffee", "price": 90},
+  {"id": 142, "name": "Mocha", "cat": "Iced Coffee", "price": 90},
+  {"id": 143, "name": "Chocolate Lotus", "cat": "Iced Coffee", "price": 95},
+  {"id": 144, "name": "Caramel Macchiato", "cat": "Iced Coffee", "price": 95},
+  {"id": 145, "name": "Salted Caramel", "cat": "Iced Coffee", "price": 100},
+  {"id": 146, "name": "Caramel Biscoff", "cat": "Iced Coffee", "price": 100},
+  {"id": 147, "name": "White Mocha", "cat": "Iced Coffee", "price": 100},
+  {"id": 148, "name": "Coffee Chocolate Cookies", "cat": "Iced Coffee", "price": 100},
+  {"id": 149, "name": "Spanish Latte", "cat": "Iced Coffee", "price": 110},
+  {"id": 150, "name": "Spanish Latte Caramel", "cat": "Iced Coffee", "price": 115},
+  {"id": 151, "name": "Spanish Pistachio Latte", "cat": "Iced Coffee", "price": 125},
+  {"id": 152, "name": "Lemon Mint", "cat": "Smoothies", "price": 75},
+  {"id": 153, "name": "Watermelon", "cat": "Smoothies", "price": 75},
+  {"id": 154, "name": "Mango", "cat": "Smoothies", "price": 85},
+  {"id": 155, "name": "Blueberry", "cat": "Smoothies", "price": 85},
+  {"id": 156, "name": "Peach Strawberry", "cat": "Smoothies", "price": 100, "star": true},
+  {"id": 157, "name": "Pina Colada", "cat": "Smoothies", "price": 110, "star": true},
+  {"id": 158, "name": "Love Story", "cat": "Smoothies", "price": 120, "star": true},
+  {"id": 159, "name": "Mint", "cat": "Mojito", "price": 70},
+  {"id": 160, "name": "Watermelon", "cat": "Mojito", "price": 75},
+  {"id": 161, "name": "Strawberry", "cat": "Mojito", "price": 75},
+  {"id": 162, "name": "Blueberry", "cat": "Mojito", "price": 75},
+  {"id": 163, "name": "Passion Fruit", "cat": "Mojito", "price": 75},
+  {"id": 164, "name": "Ochan Pris", "cat": "Mojito", "price": 80, "star": true},
+  {"id": 165, "name": "Tropical Soda", "cat": "Mojito", "price": 85},
+  {"id": 166, "name": "Blue Passion", "cat": "Mojito", "price": 85},
+  {"id": 167, "name": "Blue Peach", "cat": "Mojito", "price": 85},
+  {"id": 168, "name": "Sweet Passion Ssoda", "cat": "Mojito", "price": 90},
+  {"id": 169, "name": "Mix Trident", "cat": "Mojito", "price": 90},
+  {"id": 170, "name": "Energy Booster", "cat": "Mojito", "price": 125},
+  {"id": 171, "name": "Cocobarry", "cat": "Mojito", "price": 140, "star": true},
+  {"id": 172, "name": "Turkish Coffee", "cat": "Hot Classics", "price": null, "small": 40, "double": 50},
+  {"id": 173, "name": "French Coffee", "cat": "Hot Classics", "price": 60},
+  {"id": 174, "name": "Hazelnut Coffee", "cat": "Hot Classics", "price": 60},
+  {"id": 175, "name": "Black Tea", "cat": "Hot Classics", "price": 20},
+  {"id": 176, "name": "Herbs", "cat": "Hot Classics", "price": 25},
+  {"id": 177, "name": "Green / Flavor Tea", "cat": "Hot Classics", "price": 30},
+  {"id": 178, "name": "Hot Cider", "cat": "Hot Classics", "price": 65},
+  {"id": 179, "name": "Hot Chocolate Original", "cat": "Hot Classics", "price": 75},
+  {"id": 180, "name": "Hot Caramel", "cat": "Hot Classics", "price": 75},
+  {"id": 181, "name": "Hot Chocolate", "cat": "Hot Classics", "price": 90, "note": "Cookies - Hazelnut - Kinder"},
+  {"id": 182, "name": "Espresso", "cat": "Espresso", "price": null, "small": 40, "double": 60},
+  {"id": 183, "name": "Americano", "cat": "Espresso", "price": 65},
+  {"id": 184, "name": "Macchiato", "cat": "Espresso", "price": 70},
+  {"id": 185, "name": "Bonbon", "cat": "Espresso", "price": 70, "star": true},
+  {"id": 186, "name": "Classic Corto", "cat": "Espresso", "price": 75},
+  {"id": 187, "name": "Latte", "cat": "Espresso", "price": 75},
+  {"id": 188, "name": "Cappuccino", "cat": "Espresso", "price": 80, "img": "cupit-hot.jpg"},
+  {"id": 189, "name": "Flat White", "cat": "Espresso", "price": 85},
+  {"id": 190, "name": "Mocha", "cat": "Espresso", "price": 85},
+  {"id": 191, "name": "Caramel Macchiato", "cat": "Espresso", "price": 90},
+  {"id": 192, "name": "Hot Spanish Latte", "cat": "Espresso", "price": 90},
+  {"id": 193, "name": "Toffe Nut Latte", "cat": "Espresso", "price": 90},
+  {"id": 194, "name": "Iced Tea Classic", "cat": "Iced Tea", "price": 75},
+  {"id": 195, "name": "Iced Tea Boba", "cat": "Iced Tea", "price": 100},
+  {"id": 196, "name": "Vanilla Coffee", "cat": "Frappe", "price": 100},
+  {"id": 197, "name": "Chocolate Mocha", "cat": "Frappe", "price": 110},
+  {"id": 198, "name": "Caramel Crunch", "cat": "Frappe", "price": 110},
+  {"id": 199, "name": "Chocolate Oreo", "cat": "Frappe", "price": 120},
+  {"id": 200, "name": "Chocolate Cookies", "cat": "Frappe", "price": 120},
+  {"id": 201, "name": "Pistachio", "cat": "Frappe", "price": 125, "star": true},
+  {"id": 202, "name": "Salted Caramel Crunch", "cat": "Frappe", "price": 125},
+  {"id": 203, "name": "Vanilla", "cat": "Milkshake", "price": 75},
+  {"id": 204, "name": "Chocolate", "cat": "Milkshake", "price": 75},
+  {"id": 205, "name": "Caramel", "cat": "Milkshake", "price": 85},
+  {"id": 206, "name": "Red Velvet", "cat": "Milkshake", "price": 90, "star": true},
+  {"id": 207, "name": "Nutella", "cat": "Milkshake", "price": 100},
+  {"id": 208, "name": "Brownies", "cat": "Milkshake", "price": 100, "star": true},
+  {"id": 209, "name": "Oreo", "cat": "Milkshake", "price": 115},
+  {"id": 210, "name": "Cookies", "cat": "Milkshake", "price": 115},
+  {"id": 211, "name": "Lotus", "cat": "Milkshake", "price": 115},
+  {"id": 212, "name": "Kinder", "cat": "Milkshake", "price": 120},
+  {"id": 213, "name": "Kit Kat", "cat": "Milkshake", "price": 120, "star": true},
+  {"id": 214, "name": "Pistachio", "cat": "Milkshake", "price": 125},
+  {"id": 215, "name": "Fruit Flavors", "cat": "Milkshake", "price": 95, "note": "Mango - Strawberry - Blueberry"},
+  {"id": 216, "name": "Water", "cat": "Soft Drinks", "price": 15},
+  {"id": 217, "name": "Soft Drink", "cat": "Soft Drinks", "price": 45},
+  {"id": 218, "name": "Monster", "cat": "Soft Drinks", "price": 75},
+  {"id": 219, "name": "Redbull", "cat": "Soft Drinks", "price": 80},
+  {"id": 220, "name": "Nutella", "cat": "Waffle", "price": 85},
+  {"id": 221, "name": "Lotus", "cat": "Waffle", "price": 90},
+  {"id": 222, "name": "Chocolate", "cat": "Waffle", "price": 85},
+  {"id": 223, "name": "Oreo", "cat": "Waffle", "price": 90},
+  {"id": 224, "name": "Kinder", "cat": "Waffle", "price": 100},
+  {"id": 225, "name": "Pistachio", "cat": "Waffle", "price": 110},
+  {"id": 226, "name": "Mix", "cat": "Waffle", "price": 110}
 ];
+const MENU_CATS = ["Sandwiches", "Matcha", "Fresh Juice", "Extra", "Iced Coffee", "Smoothies", "Mojito", "Hot Classics", "Espresso", "Iced Tea", "Frappe", "Milkshake", "Soft Drinks", "Waffle", "Manual Brew"];
+const CAT_NOTES = {"Iced Tea": "Peach - Passion - Strawberry", "Manual Brew": "V60 - we have it"};
+const MENU_CLOSING = {"name": "Manual Brew", "note": "V60 - we have it", "items": []};
 const SEED_GALLERY = [
   {img:'cupit-door-woman.jpg',title:'The door and the teal counter'},
   {img:'cupit-kunafa.jpg',title:'Kunafa tray'},
@@ -654,7 +782,7 @@ const SEED_GALLERY = [
   {img:'cupit-iced.jpg',title:'Iced drinks'},
   {img:'cupit-barista.jpg',title:'The bar'}
 ];
-const STORE_KEY='cupit_static_store_v3';
+const STORE_KEY='cupit_static_store_v4';
 const DEFAULT_SETTINGS={vodafone:'',insta:'',phone:'',address:'Tanta_Mohab St., next to The Park., Tanta, Egypt'};
 function readStore(){
   try{
@@ -710,53 +838,74 @@ function applySettings(){
   else if(payMethod==='instapay') info.textContent=SETTINGS.insta?`InstaPay: transfer to ${SETTINGS.insta}`:'InstaPay handle will be confirmed when we call you.';
   else info.textContent='Card payment available on delivery or via payment link.';
 }
+function money(v){return Number(v)+' EGP';}
+function slugCat(c){return 'cat-'+String(c).toLowerCase().replace(/[^a-z0-9]+/g,'-');}
+function addBtn(i,variant,label){
+  const arg=variant?`${Number(i.id)},'${variant}'`:`${Number(i.id)}`;
+  return `<button type="button" onclick="addToCart(${arg})" class="inline-flex items-center gap-1 rounded-full bg-light-primary px-gutter-sm py-1 text-light-on-primary hover:bg-brand-teal"><span class="material-symbols-outlined" style="font-size:16px">add</span><span class="font-label text-label-sm whitespace-nowrap">${label||'Add'}</span></button>`;
+}
+function menuRow(i){
+  const thumb=i.img?`<img src="${escapeAttr(i.img)}" alt="${escapeAttr(i.name)}" loading="lazy" class="h-14 w-20 shrink-0 rounded-lg object-cover bg-light-surface-container">`:'';
+  const star=i.star?`<span class="material-symbols-outlined text-title-md text-amber-500" title="Star item" aria-label="Star item">star</span>`:'';
+  const note=i.note?`<p class="font-body text-body-sm text-light-on-surface-variant">${escapeHtml(i.note)}</p>`:'';
+  let right;
+  if(i.small!=null&&i.double!=null){
+    right=`<div class="ml-auto flex flex-wrap items-center justify-end gap-gutter-xs shrink-0">${addBtn(i,'small','S '+money(i.small))}${addBtn(i,'double','D '+money(i.double))}</div>`;
+  }else{
+    right=`<div class="ml-auto flex items-center gap-gutter-sm shrink-0"><span class="font-mono text-title-md text-light-primary tabular-nums whitespace-nowrap">${money(i.price)}</span>${addBtn(i)}</div>`;
+  }
+  return `<div class="flex flex-wrap items-start gap-gutter-sm py-gutter-sm border-b border-light-outline-variant/40">
+    ${thumb}
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-gutter-xs"><span class="font-title text-title-md text-light-on-surface">${escapeHtml(i.name)}</span>${star}</div>
+      ${note}
+    </div>
+    ${right}
+  </div>`;
+}
 function renderMenu(){
-  const grid=document.getElementById('menuGrid');
-  const cats=[...new Set(MENU.map(i=>i.cat))];
-  document.getElementById('cats').innerHTML=
-    `<button type="button" onclick="filterMenu('all')" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-lg ${currentCat==='all'?'bg-light-primary text-light-on-primary':'bg-light-surface-container text-light-on-secondary-container'}">All</button>`+
-    cats.map(c=>`<button type="button" onclick="filterMenu(${escapeAttr(JSON.stringify(c))})" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-lg ${currentCat===c?'bg-light-primary text-light-on-primary':'bg-light-surface-container text-light-on-secondary-container'}">${escapeHtml(c)}</button>`).join('');
-  const list=MENU.filter(i=>currentCat==='all'||i.cat===currentCat);
+  const host=document.getElementById('menuSections');
+  const side=document.getElementById('catList');
+  const chips=document.getElementById('catChips');
+  const cats=(MENU_CATS||[]).filter(c=>MENU.some(i=>i.cat===c));
+  MENU.forEach(i=>{if(cats.indexOf(i.cat)===-1)cats.push(i.cat);});
   document.getElementById('emptyMenu').classList.toggle('hidden',MENU.length!==0);
-  const addBtn=i=>`<button type="button" onclick="addToCart(${Number(i.id)})" class="ml-auto inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary hover:bg-brand-teal"><span class="material-symbols-outlined">add</span><span class="font-label text-label-lg">Add</span></button>`;
-  const photoItems=list.filter(i=>i.img);
-  const textItems=list.filter(i=>!i.img);
-  const photoCards=photoItems.map(i=>`
-    <article class="h-full rounded-xl bg-light-surface p-gutter-md border border-light-outline-variant/50 flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:shadow-lg">
-      <div class="flex flex-col gap-gutter-md">
-        <img src="${escapeAttr(i.img)}" alt="${escapeAttr(i.name)}" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-lg bg-light-surface-container" onerror="this.style.display='none'">
-        <header class="flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between gap-gutter-sm"><h3 class="font-title text-title-lg text-light-on-surface">${escapeHtml(i.name)}</h3><span class="rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary">${escapeHtml(i.cat)}</span></div>
-          ${i.desc?`<p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(i.desc)}</p>`:''}
-        </header>
+  if(host) host.innerHTML=cats.map(c=>{
+    const items=MENU.filter(i=>i.cat===c);
+    const note=CAT_NOTES[c]?`<p class="font-body text-body-md text-light-on-surface-variant mb-gutter-xs">${escapeHtml(CAT_NOTES[c])}</p>`:'';
+    return `<section id="${slugCat(c)}" style="scroll-margin-top:132px">
+      <div class="flex items-baseline justify-between gap-gutter-sm mb-gutter-xs border-b border-light-outline-variant/60 pb-gutter-xs">
+        <h3 class="font-headline text-headline-md text-light-on-surface">${escapeHtml(c)}</h3>
+        <span class="font-label text-label-sm text-light-on-surface-variant">${items.length} ${items.length===1?'item':'items'}</span>
       </div>
-      <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
-        ${i.price?`<span class="font-mono text-title-md text-light-primary tabular-nums">${Number(i.price)} EGP</span>`:'<span></span>'}
-        ${addBtn(i)}
-      </footer>
-    </article>`).join('');
-  const textCards=textItems.map(i=>`
-    <article class="h-full rounded-xl p-gutter-md border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1 hover:shadow-lg" style="background:linear-gradient(160deg,#FFFFFF 0%,#F1FAFA 100%)">
-      <div class="flex flex-col gap-gutter-sm">
-        <span class="self-start rounded-full bg-brand-teal/10 px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-[0.14em] text-light-primary">${escapeHtml(i.cat)}</span>
-        <h3 class="font-headline text-headline-md text-light-on-surface leading-tight text-balance">${escapeHtml(i.name)}</h3>
-        ${i.desc?`<p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(i.desc)}</p>`:''}
-      </div>
-      <footer class="flex items-center pt-gutter-sm border-t border-light-outline-variant/50">
-        ${i.price?`<span class="font-mono text-title-md text-light-primary tabular-nums">${Number(i.price)} EGP</span>`:''}
-        ${addBtn(i)}
-      </footer>
-    </article>`).join('');
-  grid.className='flex flex-col gap-gutter-lg';
-  grid.innerHTML=
-    (photoItems.length?`<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">${photoCards}</div>`:'')+
-    (textItems.length?`<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">${textCards}</div>`:'');
+      ${note}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl">${items.map(menuRow).join('')}</div>
+    </section>`;
+  }).join('');
+  const chipHtml=cats.map(c=>`<a href="#${slugCat(c)}" class="rounded-full px-gutter-sm py-1 font-label text-label-sm bg-light-surface-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap">${escapeHtml(c)}</a>`).join('');
+  if(chips) chips.innerHTML=chipHtml;
+  if(side) side.innerHTML=cats.map(c=>`<a href="#${slugCat(c)}" class="rounded-lg px-gutter-sm py-1 font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary transition-colors">${escapeHtml(c)}</a>`).join('');
+  const closing=document.getElementById('menuClosing');
+  if(closing) closing.innerHTML=MENU_CLOSING?`<p class="font-body text-body-md text-light-on-surface-variant"><span class="font-title text-title-md text-light-on-surface">${escapeHtml(MENU_CLOSING.name)}</span>${MENU_CLOSING.note?' \u00b7 '+escapeHtml(MENU_CLOSING.note):''}</p>`:'';
   renderGallery();
+}
+function setStickyTop(){
+  const nav=document.querySelector('nav.sticky')||document.querySelector('nav');
+  const bar=document.getElementById('catBarMobile');
+  const side=document.getElementById('catSide');
+  const h=nav?nav.offsetHeight:64;
+  if(bar) bar.style.top=h+'px';
+  if(side) side.style.top=(h+20)+'px';
 }
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function escapeAttr(v){return escapeHtml(v);}
-function filterMenu(cat){currentCat=cat;renderMenu();}
-function addToCart(id){const item=MENU.find(i=>i.id===id);if(!item)return;cart.push({id:item.id,name:item.name,price:item.price});saveCart();updateCartUI();}
+function addToCart(id,variant){
+  const item=MENU.find(i=>i.id===id);if(!item)return;
+  let price=item.price,label=item.name;
+  if(variant==='small'&&item.small!=null){price=item.small;label=item.name+' (S)';}
+  if(variant==='double'&&item.double!=null){price=item.double;label=item.name+' (D)';}
+  cart.push({id:item.id,name:label,price:price});saveCart();updateCartUI();
+}
 function updateCartUI(){
   document.getElementById('cartCount').innerText=cart.length;
   const box=document.getElementById('cartItems');let total=0;
@@ -874,7 +1023,7 @@ function mapFallback(){
   setTimeout(()=>{ try{ const d=f.contentDocument; if(!d||d.location.href==='about:blank') show(); }catch(e){} },2500);
 }
 function init(){
-  renderMenu();updateCartUI();applySettings();heroMedia();mapFallback();
+  renderMenu();updateCartUI();applySettings();heroMedia();mapFallback();setStickyTop();window.addEventListener('resize',setStickyTop);
 }
 init();
 
