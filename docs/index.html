@@ -331,7 +331,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
             <div class="flex items-center gap-gutter-sm pt-gutter-sm">
               <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
-              <span id="reserveAddress" class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Tanta — El Nahas St., in front of Tanta Club</span>
+              <span id="reserveAddress" class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">Tanta_Mohab St., next to The Park., Tanta, Egypt</span>
             </div>
           </div>
 
@@ -477,7 +477,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             CUP <span class="text-brand-teal italic">IT</span> — <span class="text-brand-teal">WHO CARES COFFEE</span>
           </p>
           <p id="footerAddress" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
-            Tanta — El Nahas St., in front of Tanta Club
+            <a id="footerMap" href="https://www.google.com/maps/search/?api=1&amp;query=Tanta_Mohab+St.%2C+next+to+The+Park.%2C+Tanta%2C+Egypt" target="_blank" rel="noopener" class="underline decoration-light-outline-variant hover:text-light-primary">Tanta_Mohab St., next to The Park., Tanta, Egypt</a>
           </p>
         </div>
 
@@ -562,7 +562,7 @@ const SEED_GALLERY = [
   {img:'cupit-matcha.jpg',title:'Matcha'}
 ];
 const STORE_KEY='cupit_static_store_v1';
-const DEFAULT_SETTINGS={vodafone:'',insta:'',phone:'',address:'Tanta — El Nahas St., in front of Tanta Club'};
+const DEFAULT_SETTINGS={vodafone:'',insta:'',phone:'',address:'Tanta_Mohab St., next to The Park., Tanta, Egypt'};
 function readStore(){
   try{
     const raw=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
@@ -606,7 +606,9 @@ async function saveAdminData(){
 }
 function applySettings(){
   if(SETTINGS.address){
-    document.getElementById('footerAddress').innerText=SETTINGS.address;
+    const f=document.getElementById('footerAddress');
+    const mapHref='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SETTINGS.address);
+    f.innerHTML='<a href="'+mapHref+'" target="_blank" rel="noopener" class="underline decoration-light-outline-variant hover:text-light-primary">'+escapeHtml(SETTINGS.address)+'</a>';
     document.getElementById('reserveAddress').innerText=SETTINGS.address;
   }
   const info=document.getElementById('payInfo');
