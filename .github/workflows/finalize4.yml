@@ -1,0 +1,25 @@
+name: finalize4
+on:
+  push:
+    paths:
+      - 'docs/media/finalize4.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build page from base64 and publish
+        run: |
+          set -e
+          git config user.name "cupit-media-bot"
+          git config user.email "actions@users.noreply.github.com"
+          base64 -d docs/media/index3.html.b64 > docs/index.html
+          wc -c docs/index.html
+          git rm -q -f docs/index2.html 2>/dev/null || true
+          rm -rf docs/media
+          git add -A
+          git commit -m "Full printed menu: 126 items, real prices, category navigation" || echo "nothing to commit"
+          git push origin HEAD:main
