@@ -185,6 +185,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#home" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
           <a href="#menu" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Menu</a>
           <a href="#gallery" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Gallery</a>
+          <a href="#location" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Find Us</a>
           <a href="#reserve" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Reserve</a>
         </div>
 
@@ -311,6 +312,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div id="emptyGallery" class="hidden rounded-xl bg-light-surface p-gutter-xl text-center">
             <p class="font-title text-title-lg text-light-primary" data-design-text-token="title-lg">No photos yet — add gallery images from Admin</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Location & The Place -->
+      <section id="location" class="py-section px-gutter-md md:px-gutter-xl max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Find Us
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              CUP IT Tanta &middot; Tanta_Mohab St., next to The Park., Tanta, Egypt
+            </p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Tanta_Mohab%20St.%2C%20next%20to%20The%20Park.%2C%20Tanta%2C%20Egypt" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-xl py-gutter-md text-light-on-primary shadow-sm transition-transform duration-state-change hover:bg-brand-teal hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Open in Maps</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Map -->
+          <div class="lg:col-span-7">
+            <div id="mapCard" class="relative rounded-xl overflow-hidden border border-light-surface-container-high bg-light-surface-container h-[320px] md:h-[400px]">
+              <div id="mapFallback" class="absolute inset-0 flex flex-col items-center justify-center gap-gutter-md text-center p-gutter-xl bg-light-surface-container">
+                <span class="material-symbols-outlined text-display-md text-brand-teal" aria-hidden="true">map</span>
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">CUP IT Tanta</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tanta_Mohab St., next to The Park., Tanta, Egypt</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Tanta_Mohab%20St.%2C%20next%20to%20The%20Park.%2C%20Tanta%2C%20Egypt" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-primary hover:bg-brand-teal">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                  <span data-design-text-token="label-lg">Open in Google Maps</span>
+                </a>
+              </div>
+              <iframe id="mapFrame" title="Map showing CUP IT Tanta" src="https://maps.google.com/maps?q=Tanta_Mohab%20St.%2C%20next%20to%20The%20Park.%2C%20Tanta%2C%20Egypt&z=16&output=embed" class="absolute inset-0 w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <p class="mt-gutter-sm font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Map loads from Google Maps. Tap &ldquo;Open in Maps&rdquo; for directions.
+            </p>
+          </div>
+
+          <!-- The place / facade slot -->
+          <div class="lg:col-span-5">
+            <h3 class="font-title text-title-lg text-light-on-surface mb-gutter-sm" data-design-text-token="title-lg">The Place</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-md" data-design-text-token="body-md">Facade and outdoor seating photos are on the way.</p>
+            <div id="placeSlots" class="grid grid-cols-2 gap-gutter-sm">
+              <div class="col-span-2 rounded-xl border-2 border-dashed border-light-outline-variant bg-light-surface-container h-40 flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-display-sm" aria-hidden="true">storefront</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Storefront facade</span>
+              </div>
+              <div class="rounded-xl border-2 border-dashed border-light-outline-variant bg-light-surface-container h-32 flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deck</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Outdoor seating</span>
+              </div>
+              <div class="rounded-xl border-2 border-dashed border-light-outline-variant bg-light-surface-container h-32 flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_city</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">The street</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -546,6 +607,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
 
 const DEFAULT_IMG = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"><rect width="4" height="3" fill="#0f5f57"/></svg>');
+// ==========================================================================
+// MENU ITEMS - add a new drink or pastry by copying one line below and
+// changing id / name / price / cat / desc / img. The grid picks it up on load.
+// ==========================================================================
 const SEED_MENU = [
   {id:101,name:'Iced Spanish Latte',price:95,cat:'Iced Coffee',desc:'Double shot espresso poured over sweet condensed milk and crystal ice.',img:'cupit-iced.jpg'},
   {id:102,name:'Cloud Iced Matcha',price:110,cat:'Signature',desc:'Ceremonial grade matcha topped with velvety oat milk cold foam.',img:'cupit-matcha-bowl.jpg'},
@@ -748,8 +813,17 @@ function heroMedia(){
   const p=v.play(); if(p&&p.catch) p.catch(()=>{});
   v.addEventListener('error',()=>{ v.style.opacity='0'; },true);
 }
+function mapFallback(){
+  const f=document.getElementById('mapFrame'), fb=document.getElementById('mapFallback');
+  if(!f||!fb) return;
+  let shown=false;
+  const show=()=>{ if(!shown){ fb.style.zIndex='2'; shown=true; } };
+  const hide=()=>{ fb.style.zIndex='0'; };
+  f.addEventListener('load',hide);
+  setTimeout(()=>{ try{ const d=f.contentDocument; if(!d||d.location.href==='about:blank') show(); }catch(e){} },2500);
+}
 function init(){
-  renderMenu();updateCartUI();applySettings();heroMedia();
+  renderMenu();updateCartUI();applySettings();heroMedia();mapFallback();
 }
 init();
 
