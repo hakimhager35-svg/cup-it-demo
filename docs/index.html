@@ -317,18 +317,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
 
+      <!-- Offers -->
+      <section id="offers" class="py-section px-gutter-md md:px-gutter-xl max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md order-2 lg:order-1" dir="rtl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">العروض</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">في كاب إت دايمًا فيه عروض.</p>
+            <p class="font-title text-title-lg text-light-primary" data-design-text-token="title-lg">خصم 20% لكل الطلبة.</p>
+          </div>
+          <div class="lg:col-span-7 order-1 lg:order-2">
+            <img src="cupit-offers.jpg" alt="CUP IT offers" class="w-full rounded-xl object-cover max-h-[520px] shadow-sm">
+          </div>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <section id="team" class="bg-light-surface-container py-section px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7">
+            <img src="cupit-team.jpg" alt="CUP IT barista pouring latte art" class="w-full rounded-xl object-cover max-h-[520px] shadow-sm">
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md" dir="rtl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">الفريق</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">فريقنا بيشتغل بحب.</p>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">كل كوب في كاب إت بيتعمل بإيد الفريق، من أول الطلب لحد ما يوصلك.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- Location & The Place -->
-      <section id="location" class="py-section px-gutter-md md:px-gutter-xl max-w-7xl mx-auto">
+      <section id="location" class="relative overflow-hidden py-section px-gutter-md md:px-gutter-xl">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('cupit-ambience.jpg')" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-black/75" aria-hidden="true"></div>
+        <div class="relative max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
           <div class="flex flex-col gap-gutter-xs">
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-white" data-design-text-token="headline-lg">
               Find Us
             </h2>
-            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            <p class="font-body text-body-lg text-white/85 text-pretty max-w-prose" data-design-text-token="body-lg">
               CUP IT Tanta &middot; Tanta_Mohab St., next to The Park., Tanta, Egypt
             </p>
           </div>
-          <a href="https://www.google.com/maps/search/?api=1&query=Tanta_Mohab%20St.%2C%20next%20to%20The%20Park.%2C%20Tanta%2C%20Egypt" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-xl py-gutter-md text-light-on-primary shadow-sm transition-transform duration-state-change hover:bg-brand-teal hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <a href="https://maps.google.com/?cid=8440261822243828526" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary px-gutter-xl py-gutter-md text-light-on-primary shadow-sm transition-transform duration-state-change hover:bg-brand-teal hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Open in Maps</span>
           </a>
@@ -342,37 +373,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-display-md text-brand-teal" aria-hidden="true">map</span>
                 <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">CUP IT Tanta</p>
                 <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tanta_Mohab St., next to The Park., Tanta, Egypt</p>
-                <a href="https://www.google.com/maps/search/?api=1&query=Tanta_Mohab%20St.%2C%20next%20to%20The%20Park.%2C%20Tanta%2C%20Egypt" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-primary hover:bg-brand-teal">
+                <a href="https://maps.google.com/?cid=8440261822243828526" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-primary hover:bg-brand-teal">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
                   <span data-design-text-token="label-lg">Open in Google Maps</span>
                 </a>
               </div>
-              <iframe id="mapFrame" title="Map showing CUP IT Tanta" src="https://maps.google.com/maps?q=Tanta_Mohab%20St.%2C%20next%20to%20The%20Park.%2C%20Tanta%2C%20Egypt&z=16&output=embed" class="absolute inset-0 w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <iframe id="mapFrame" title="Map showing CUP IT Tanta" src="https://maps.google.com/maps?q=30.796974,30.9992748&z=17&hl=en&output=embed" class="absolute inset-0 w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
-            <p class="mt-gutter-sm font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            <p class="mt-gutter-sm font-body text-body-sm text-white/70" data-design-text-token="body-sm">
               Map loads from Google Maps. Tap &ldquo;Open in Maps&rdquo; for directions.
             </p>
           </div>
 
           <!-- The place / facade slot -->
           <div class="lg:col-span-5">
-            <h3 class="font-title text-title-lg text-light-on-surface mb-gutter-sm" data-design-text-token="title-lg">The Place</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-md" data-design-text-token="body-md">Facade and outdoor seating photos are on the way.</p>
+            <h3 class="font-title text-title-lg text-white mb-gutter-sm" data-design-text-token="title-lg">The Place</h3>
+            <p class="font-body text-body-md text-white/80 mb-gutter-md" data-design-text-token="body-md">The storefront, the outdoor tables and the entrance.</p>
             <div id="placeSlots" class="grid grid-cols-2 gap-gutter-sm">
-              <div class="col-span-2 rounded-xl border-2 border-dashed border-light-outline-variant bg-light-surface-container h-40 flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
-                <span class="material-symbols-outlined text-display-sm" aria-hidden="true">storefront</span>
-                <span class="font-label text-label-sm" data-design-text-token="label-sm">Storefront facade</span>
-              </div>
-              <div class="rounded-xl border-2 border-dashed border-light-outline-variant bg-light-surface-container h-32 flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deck</span>
-                <span class="font-label text-label-sm" data-design-text-token="label-sm">Outdoor seating</span>
-              </div>
-              <div class="rounded-xl border-2 border-dashed border-light-outline-variant bg-light-surface-container h-32 flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_city</span>
-                <span class="font-label text-label-sm" data-design-text-token="label-sm">The street</span>
-              </div>
+              <img src="cupit-facade-boy.jpg" alt="In front of CUP IT Tanta" class="col-span-2 w-full h-56 md:h-64 object-cover rounded-xl shadow-lg">
+              <img src="cupit-facade.jpg" alt="Outdoor seating at CUP IT Tanta" class="w-full h-36 md:h-44 object-cover rounded-xl shadow-lg">
+              <img src="cupit-entrance.jpg" alt="The glass door and counter at CUP IT Tanta" class="w-full h-36 md:h-44 object-cover rounded-xl shadow-lg">
             </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -570,7 +593,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div id="modal-standard-01-body" class="py-gutter-md flex flex-col gap-gutter-md max-h-[614px] overflow-y-auto" data-stitch-vh="max-h-[614px]===max-h-[60vh]">
       <div id="cartItems" class="flex flex-col gap-gutter-xs"></div>
 
-      <div class="flex items-center justify-between pt-gutter-sm border-t border-light-surface-container">
+      <div id="cartTotalRow" class="flex items-center justify-between pt-gutter-sm border-t border-light-surface-container">
         <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Total</span>
         <span class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg"><span id="cartTotal">0</span> EGP</span>
       </div>
@@ -608,16 +631,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 const DEFAULT_IMG = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"><rect width="4" height="3" fill="#0f5f57"/></svg>');
 // ==========================================================================
-// MENU ITEMS - add a new drink or pastry by copying one line below and
-// changing id / name / price / cat / desc / img. The grid picks it up on load.
+// MENU ITEMS - add a new drink or food item by copying one line below and
+// changing id / name / cat / img. Names only, no prices: the cafe confirms
+// prices in person. The grid reflows on its own and new cats appear as filters.
 // ==========================================================================
 const SEED_MENU = [
-  {id:101,name:'Iced Spanish Latte',price:95,cat:'Iced Coffee',desc:'Double shot espresso poured over sweet condensed milk and crystal ice.',img:'cupit-iced.jpg'},
-  {id:102,name:'Cloud Iced Matcha',price:110,cat:'Signature',desc:'Ceremonial grade matcha topped with velvety oat milk cold foam.',img:'cupit-matcha-bowl.jpg'},
-  {id:103,name:'Velvet Flat White',price:75,cat:'Hot Coffee',desc:'Balanced double espresso with silky microfoam latte art.',img:'cupit-hot.jpg'},
-  {id:104,name:'Pistachio Croissant',price:85,cat:'Bakery & Sweets',desc:'Flaky golden butter croissant filled with roasted pistachio cream.',img:'cupit-kunafa.jpg'},
-  {id:105,name:'Cup It Signature',price:105,cat:'Signature',desc:'Our house specialty blend with salted caramel notes over cold brew.',img:'cupit-cups-lineup.jpg'},
-  {id:106,name:'Warm Spanish Latte',price:85,cat:'Hot Coffee',desc:'Rich roasted espresso balanced with steamed sweet milk.',img:'cupit-branded.jpg'}
+  {id:101,name:'Cappuccino',cat:'Drinks',img:'cupit-drinks.jpg'},
+  {id:102,name:'Iced Latte',cat:'Drinks',img:'cupit-drinks.jpg'},
+  {id:103,name:'Ice Spanish Latte',cat:'Drinks',img:'cupit-morning.jpg'},
+  {id:104,name:'Matcha Frapp\u00e9',cat:'Drinks',img:'cupit-matcha-menu.jpg'},
+  {id:105,name:'Matcha Spanish Latte',cat:'Drinks',img:'cupit-matcha-menu.jpg'},
+  {id:106,name:'Strawberry Matcha',cat:'Drinks',img:'cupit-matcha-menu.jpg'},
+  {id:107,name:'Kinder Hot Chocolate',cat:'Drinks',img:'cupit-drinks.jpg'},
+  {id:108,name:'Lotus Hot Chocolate',cat:'Drinks',img:'cupit-drinks.jpg'},
+  {id:109,name:'Smoked Turkey',cat:'Food',img:'cupit-morning.jpg'},
+  {id:110,name:'Turkey Lobe',cat:'Food',img:'cupit-morning.jpg'}
 ];
 const SEED_GALLERY = [
   {img:'cupit-door-woman.jpg',title:'The door and the teal counter'},
@@ -626,7 +654,7 @@ const SEED_GALLERY = [
   {img:'cupit-iced.jpg',title:'Iced drinks'},
   {img:'cupit-barista.jpg',title:'The bar'}
 ];
-const STORE_KEY='cupit_static_store_v1';
+const STORE_KEY='cupit_static_store_v2';
 const DEFAULT_SETTINGS={vodafone:'',insta:'',phone:'',address:'Tanta_Mohab St., next to The Park., Tanta, Egypt'};
 function readStore(){
   try{
@@ -672,7 +700,7 @@ async function saveAdminData(){
 function applySettings(){
   if(SETTINGS.address){
     const f=document.getElementById('footerAddress');
-    const mapHref='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(SETTINGS.address);
+    const mapHref='https://maps.google.com/?cid=8440261822243828526';
     f.innerHTML='<a href="'+mapHref+'" target="_blank" rel="noopener" class="underline decoration-light-outline-variant hover:text-light-primary">'+escapeHtml(SETTINGS.address)+'</a>';
     document.getElementById('reserveAddress').innerText=SETTINGS.address;
   }
@@ -696,12 +724,12 @@ function renderMenu(){
         <img src="${escapeAttr(i.img||DEFAULT_IMG)}" alt="${escapeAttr(i.name)}" class="w-full aspect-[4/3] object-cover rounded-lg bg-light-surface-container" onerror="this.src='${DEFAULT_IMG}'">
         <header class="flex flex-col gap-gutter-xs">
           <div class="flex items-center justify-between gap-gutter-sm"><h3 class="font-title text-title-lg text-light-on-surface">${escapeHtml(i.name)}</h3><span class="rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary">${escapeHtml(i.cat)}</span></div>
-          <p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(i.desc||'')}</p>
+          ${i.desc?`<p class="font-body text-body-md text-light-on-surface-variant">${escapeHtml(i.desc)}</p>`:''}
         </header>
       </div>
-      <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-surface-container">
-        <span class="font-mono text-title-md text-light-primary tabular-nums">${Number(i.price)} EGP</span>
-        <button type="button" onclick="addToCart(${Number(i.id)})" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary hover:bg-brand-teal"><span class="material-symbols-outlined">add</span><span class="font-label text-label-lg">Add to Cart</span></button>
+      <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
+        ${i.price?`<span class="font-mono text-title-md text-light-primary tabular-nums">${Number(i.price)} EGP</span>`:'<span></span>'}
+        <button type="button" onclick="addToCart(${Number(i.id)})" class="ml-auto inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-sm text-light-on-primary hover:bg-brand-teal"><span class="material-symbols-outlined">add</span><span class="font-label text-label-lg">Add</span></button>
       </footer>
     </article>`).join('');
   renderGallery();
@@ -713,8 +741,10 @@ function addToCart(id){const item=MENU.find(i=>i.id===id);if(!item)return;cart.p
 function updateCartUI(){
   document.getElementById('cartCount').innerText=cart.length;
   const box=document.getElementById('cartItems');let total=0;
-  if(!cart.length) box.innerHTML='<p class="py-gutter-md text-center font-body text-body-md text-light-on-surface-variant">Your cart is empty — pick a drink from the menu.</p>';
-  else box.innerHTML=cart.map((it,idx)=>{total+=Number(it.price);return `<div class="flex items-center justify-between py-gutter-sm border-b border-light-surface-container"><span class="font-title text-title-md">${escapeHtml(it.name)}</span><div class="flex items-center gap-gutter-md"><span class="font-mono text-mono-md text-light-primary">${Number(it.price)} EGP</span><button type="button" onclick="removeCart(${idx})" aria-label="Remove" class="text-light-error"><span class="material-symbols-outlined">delete</span></button></div></div>`}).join('');
+  if(!cart.length) box.innerHTML='<p class="py-gutter-md text-center font-body text-body-md text-light-on-surface-variant">Your cart is empty — pick something from the menu.</p>';
+  else box.innerHTML=cart.map((it,idx)=>{total+=Number(it.price||0);return `<div class="flex items-center justify-between py-gutter-sm border-b border-light-surface-container"><span class="font-title text-title-md">${escapeHtml(it.name)}</span><div class="flex items-center gap-gutter-md">${it.price?`<span class="font-mono text-mono-md text-light-primary">${Number(it.price)} EGP</span>`:''}<button type="button" onclick="removeCart(${idx})" aria-label="Remove" class="text-light-error"><span class="material-symbols-outlined">delete</span></button></div></div>`}).join('');
+  const row=document.getElementById('cartTotalRow');
+  if(row) row.style.display=cart.some(it=>it.price)?'flex':'none';
   document.getElementById('cartTotal').innerText=total;
 }
 function removeCart(idx){cart.splice(idx,1);saveCart();updateCartUI();}
@@ -730,12 +760,14 @@ function checkout(){
   if(!cart.length){msg.innerText='Your cart is empty — add an item first.';return;}
   const name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim();
   if(!name||!phone){msg.innerText='Please enter your name and phone number.';return;}
-  const total=cart.reduce((s,i)=>s+Number(i.price),0);
+  const hasPrice=cart.some(i=>i.price);
+  const total=hasPrice?cart.reduce((s,i)=>s+Number(i.price||0),0):0;
   const order={id:nextId(orders),name,phone,payment:payMethod,total,items:cart.map(i=>`${i.name} x1`).join(', '),created_at:new Date().toISOString()};
   orders.unshift(order);persist();
-  const link=whatsappLink(`CUP IT order #${order.id}\nName: ${name}\nPhone: ${phone}\nPayment: ${payMethod}\nItems: ${order.items}\nTotal: ${total} EGP`);
+  const link=whatsappLink(`CUP IT order #${order.id}\nName: ${name}\nPhone: ${phone}\nPayment: ${payMethod}\nItems: ${order.items}${hasPrice?`\nTotal: ${total} EGP`:''}`);
   cart=[];saveCart();updateCartUI();
   document.getElementById('cartItems').innerHTML=order.items.split(', ').map(l=>`<div class="flex items-center justify-between py-gutter-sm border-b border-light-surface-container"><span class="font-title text-title-md">${escapeHtml(l)}</span></div>`).join('');
+  const tr=document.getElementById('cartTotalRow'); if(tr) tr.style.display=hasPrice?'flex':'none';
   document.getElementById('cartTotal').innerText=total;
   if(link){
     msg.innerHTML=`Demo order #${order.id} saved in this browser. <a href="${link}" target="_blank" rel="noopener" class="underline">Send it to the cafe on WhatsApp</a>`;
